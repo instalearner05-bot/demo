@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AIpreneurs Global Challenge 2025</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>🚀 AIpreneurs</h2>
+            <p class="user-role" id="userRole"></p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <!-- Common Navigation -->
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('announcements')">
+                <span class="nav-icon">📢</span> Announcements
+            </a>
+
+            <!-- Super Admin & Admin Only -->
+            <div id="adminNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('participants')">
+                    <span class="nav-icon">👥</span> Participants
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('tasks')">
+                    <span class="nav-icon">📝</span> Tasks
+                </a>
+            </div>
+
+            <!-- Super Admin Only -->
+            <div id="superAdminNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('users')">
+                    <span class="nav-icon">👤</span> User Management
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('analytics')">
+                    <span class="nav-icon">📈</span> Analytics
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settings')">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </div>
+
+            <!-- Volunteer & Review Team -->
+            <div id="volunteerNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('submissions-review')">
+                    <span class="nav-icon">✅</span> Review Submissions
+                </a>
+            </div>
+
+            <!-- Jury -->
+            <div id="juryNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('jury-evaluation')">
+                    <span class="nav-icon">⭐</span> Evaluate Projects
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('leaderboard')">
+                    <span class="nav-icon">🏆</span> Leaderboard
+                </a>
+            </div>
+
+            <!-- Institution Coordinator -->
+            <div id="coordinatorNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('upload-participants')">
+                    <span class="nav-icon">📤</span> Upload Participants
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('my-participants')">
+                    <span class="nav-icon">🏫</span> My Participants
+                </a>
+            </div>
+
+            <!-- Participant -->
+            <div id="participantNav" style="display: none;">
+                <a href="#" class="nav-item" onclick="showSection('my-tasks')">
+                    <span class="nav-icon">📋</span> My Tasks
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('my-progress')">
+                    <span class="nav-icon">📊</span> My Progress
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="handleLogout()">
+                <span class="nav-icon">🚪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h3 id="pageTitle">Dashboard</h3>
+            </div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <img id="userAvatar" src="https://via.placeholder.com/40" alt="User Avatar" class="avatar">
+                    <div class="user-details">
+                        <p id="userName" class="user-name">User Name</p>
+                        <p id="userEmail" class="user-email">user@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="content-area">
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard-section" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <p>Welcome to AIpreneurs Global Challenge 2025 Management Panel</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>📊 Total Registrations</h4>
+                        <p class="stat-number" id="totalRegistrations">0</p>
+                        <span class="stat-label">Participants</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>⏳ Pending</h4>
+                        <p class="stat-number" id="pendingCount">0</p>
+                        <span class="stat-label">Awaiting Approval</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>✅ Approved</h4>
+                        <p class="stat-number" id="approvedCount">0</p>
+                        <span class="stat-label">Verified</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>📤 Submissions</h4>
+                        <p class="stat-number" id="submissionCount">0</p>
+                        <span class="stat-label">Total Uploaded</span>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="dashboard-panel">
+                    <h3>Recent Activities</h3>
+                    <div id="recentActivityList" class="activity-list">
+                        <p class="no-data">No recent activities</p>
+                    </div>
+                </div>
+
+                <!-- Announcements Widget -->
+                <div class="dashboard-panel">
+                    <h3>Latest Announcements</h3>
+                    <div id="announcementsWidget" class="announcements-widget">
+                        <p class="no-data">No announcements yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANNOUNCEMENTS SECTION -->
+            <section id="announcements-section" class="section">
+                <div class="section-header">
+                    <h2>Announcements</h2>
+                    <button class="btn btn-primary" id="newAnnouncementBtn" onclick="toggleNewAnnouncementForm()" style="display: none;">📢 New Announcement</button>
+                </div>
+
+                <!-- New Announcement Form (Admin Only) -->
+                <div id="newAnnouncementForm" class="form-container" style="display: none;">
+                    <h3>Post New Announcement</h3>
+                    <form onsubmit="handleNewAnnouncement(event)">
+                        <div class="form-group">
+                            <label for="announcementTitle">Title:</label>
+                            <input type="text" id="announcementTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="announcementContent">Content:</label>
+                            <textarea id="announcementContent" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="announcementPriority">Priority:</label>
+                            <select id="announcementPriority">
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Post</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleNewAnnouncementForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Announcements List -->
+                <div id="announcementsList" class="announcements-list">
+                    <p class="no-data">No announcements available</p>
+                </div>
+            </section>
+
+            <!-- PARTICIPANTS SECTION (Admin) -->
+            <section id="participants-section" class="section">
+                <div class="section-header">
+                    <h2>Participants Management</h2>
+                    <div class="header-actions">
+                        <input type="text" id="searchParticipants" placeholder="🔍 Search participants..." class="search-input">
+                        <button class="btn btn-primary" onclick="toggleAddParticipantForm()">➕ Add Participant</button>
+                        <button class="btn btn-secondary" onclick="exportParticipants()">📥 Export CSV</button>
+                    </div>
+                </div>
+
+                <!-- Add Participant Form -->
+                <div id="addParticipantForm" class="form-container" style="display: none;">
+                    <h3>Add New Participant</h3>
+                    <form onsubmit="handleAddParticipant(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="partName">Full Name:</label>
+                                <input type="text" id="partName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partEmail">Email:</label>
+                                <input type="email" id="partEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="partInstitution">Institution:</label>
+                                <input type="text" id="partInstitution" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partStatus">Status:</label>
+                                <select id="partStatus">
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Approved">Approved</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Participant</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleAddParticipantForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Participants Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Institution</th>
+                                <th>Status</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participantsTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Loading participants...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TASKS SECTION (Admin) -->
+            <section id="tasks-section" class="section">
+                <div class="section-header">
+                    <h2>Tasks Management</h2>
+                    <button class="btn btn-primary" onclick="toggleNewTaskForm()">📝 Create Task</button>
+                </div>
+
+                <!-- New Task Form -->
+                <div id="newTaskForm" class="form-container" style="display: none;">
+                    <h3>Create New Task</h3>
+                    <form onsubmit="handleNewTask(event)">
+                        <div class="form-group">
+                            <label for="taskTitle">Task Title:</label>
+                            <input type="text" id="taskTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDescription">Description:</label>
+                            <textarea id="taskDescription" rows="4" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskDeadline">Deadline:</label>
+                                <input type="datetime-local" id="taskDeadline" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskFile">Upload Task File:</label>
+                                <input type="file" id="taskFile">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Task</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleNewTaskForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tasks List -->
+                <div id="tasksList" class="tasks-grid">
+                    <p class="no-data">No tasks created yet</p>
+                </div>
+            </section>
+
+            <!-- SUBMISSIONS REVIEW SECTION (Volunteer) -->
+            <section id="submissions-review-section" class="section">
+                <div class="section-header">
+                    <h2>Review Submissions</h2>
+                    <select id="filterSubmissionStatus" class="filter-select" onchange="filterSubmissions()">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending Review</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div id="submissionsReviewList" class="submissions-list">
+                    <p class="no-data">No submissions to review</p>
+                </div>
+            </section>
+
+            <!-- JURY EVALUATION SECTION -->
+            <section id="jury-evaluation-section" class="section">
+                <div class="section-header">
+                    <h2>Evaluate Projects</h2>
+                </div>
+
+                <div id="juryEvaluationList" class="jury-evaluation-grid">
+                    <p class="no-data">No projects available for evaluation</p>
+                </div>
+            </section>
+
+            <!-- LEADERBOARD SECTION (Jury) -->
+            <section id="leaderboard-section" class="section">
+                <div class="section-header">
+                    <h2>🏆 Leaderboard</h2>
+                </div>
+
+                <div class="leaderboard-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Participant Name</th>
+                                <th>Project Title</th>
+                                <th>Avg Score</th>
+                                <th>Total Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <tr>
+                                <td colspan="5" class="no-data">No evaluations yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- USER MANAGEMENT SECTION (Super Admin) -->
+            <section id="users-section" class="section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <button class="btn btn-primary" onclick="toggleNewUserForm()">👤 Create User</button>
+                </div>
+
+                <!-- Create User Form -->
+                <div id="newUserForm" class="form-container" style="display: none;">
+                    <h3>Create New User</h3>
+                    <form onsubmit="handleCreateUser(event)">
+                        <div class="form-group">
+                            <label for="userName">Full Name:</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email:</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userRole">Role:</label>
+                            <select id="userRole" required>
+                                <option value="">Select Role</option>
+                                <option value="Super Admin">Super Admin</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Developer">Developer</option>
+                                <option value="Volunteer">Volunteer</option>
+                                <option value="Jury">Jury</option>
+                                <option value="Institution Coordinator">Institution Coordinator</option>
+                                <option value="Participant">Participant</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create User</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleNewUserForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Users List -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- MY TASKS SECTION (Participant) -->
+            <section id="my-tasks-section" class="section">
+                <div class="section-header">
+                    <h2>My Tasks</h2>
+                </div>
+
+                <div id="myTasksList" class="tasks-grid">
+                    <p class="no-data">No tasks assigned yet</p>
+                </div>
+            </section>
+
+            <!-- MY PROGRESS SECTION (Participant) -->
+            <section id="my-progress-section" class="section">
+                <div class="section-header">
+                    <h2>My Progress</h2>
+                </div>
+
+                <div class="progress-container">
+                    <div id="myProgressContent">
+                        <p class="no-data">No progress data available</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UPLOAD PARTICIPANTS SECTION (Coordinator) -->
+            <section id="upload-participants-section" class="section">
+                <div class="section-header">
+                    <h2>Upload Participant Lists</h2>
+                </div>
+
+                <div class="form-container">
+                    <h3>Upload CSV File</h3>
+                    <form onsubmit="handleUploadParticipants(event)">
+                        <div class="form-group">
+                            <label for="csvFile">Select CSV File:</label>
+                            <input type="file" id="csvFile" accept=".csv" required>
+                            <p class="help-text">CSV Format: Name, Email, Institution</p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Upload</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="uploadedParticipantsPreview" class="form-container" style="display: none;">
+                    <h3>Preview Uploaded Data</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Institution</th>
+                                </tr>
+                            </thead>
+                            <tbody id="uploadPreviewBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY PARTICIPANTS SECTION (Coordinator) -->
+            <section id="my-participants-section" class="section">
+                <div class="section-header">
+                    <h2>My Institution Participants</h2>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Score</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myParticipantsTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">Loading participants...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Modal for Actions -->
+    <div id="actionModal" class="modal" style="display: none;">
+        <div class="modal-content modal-medium">
+            <span class="close" onclick="closeActionModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Demo Mode (for testing without Firebase) -->
+    <script src="demo-mode.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let allParticipants = [];
+        let allTasks = [];
+        let allAnnouncements = [];
+        let allSubmissions = [];
+        let inactivityTimer = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+
+        // Initialize Dashboard
+        async function initializeDashboard() {
+            // Check if user is authenticated
+            auth.onAuthStateChanged(async user => {
+                if (!user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                try {
+                    // Get user data from Firestore
+                    const userDoc = await db.collection('users').doc(user.uid).get();
+                    
+                    if (userDoc.exists) {
+                        currentUser = { uid: user.uid, ...userDoc.data() };
+                        
+                        // Update UI with user data
+                        updateUserInfo();
+                        
+                        // Setup role-based navigation
+                        setupRoleBasedNavigation();
+                        
+                        // Load dashboard data
+                        await loadDashboardData();
+                        
+                        // Setup inactivity logout
+                        setupInactivityLogout();
+                        
+                        showToast(`Welcome, ${currentUser.name}!`, 'success');
+                    } else {
+                        throw new Error('User profile not found');
+                    }
+                } catch (error) {
+                    console.error('Error initializing dashboard:', error);
+                    showToast(error.message, 'error');
+                    setTimeout(() => {
+                        auth.signOut();
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            });
+        }
+
+        // Update user info in UI
+        function updateUserInfo() {
+            document.getElementById('userName').textContent = currentUser.name || 'User';
+            document.getElementById('userEmail').textContent = currentUser.email || '';
+            document.getElementById('userRole').textContent = currentUser.role || 'User';
+            document.getElementById('userAvatar').src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser.email}`;
+        }
+
+        // Setup role-based navigation
+        function setupRoleBasedNavigation() {
+            const role = currentUser.role;
+
+            // Hide all role-specific navs first
+            document.getElementById('adminNav').style.display = 'none';
+            document.getElementById('superAdminNav').style.display = 'none';
+            document.getElementById('volunteerNav').style.display = 'none';
+            document.getElementById('juryNav').style.display = 'none';
+            document.getElementById('coordinatorNav').style.display = 'none';
+            document.getElementById('participantNav').style.display = 'none';
+
+            // Show relevant navs based on role
+            if (role === 'Super Admin') {
+                document.getElementById('adminNav').style.display = 'block';
+                document.getElementById('superAdminNav').style.display = 'block';
+                document.getElementById('newAnnouncementBtn').style.display = 'inline-block';
+            } else if (role === 'Admin') {
+                document.getElementById('adminNav').style.display = 'block';
+                document.getElementById('newAnnouncementBtn').style.display = 'inline-block';
+            } else if (role === 'Volunteer' || role === 'Review Team') {
+                document.getElementById('volunteerNav').style.display = 'block';
+            } else if (role === 'Jury') {
+                document.getElementById('juryNav').style.display = 'block';
+            } else if (role === 'Institution Coordinator') {
+                document.getElementById('coordinatorNav').style.display = 'block';
+            } else if (role === 'Participant') {
+                document.getElementById('participantNav').style.display = 'block';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            showLoadingSpinner(true);
+            try {
+                // Load announcements
+                await loadAnnouncements();
+                
+                // Load participants count and stats
+                if (['Super Admin', 'Admin'].includes(currentUser.role)) {
+                    await loadParticipantsData();
+                }
+                
+                // Load submissions count
+                await loadSubmissionsData();
+                
+                // Load recent activities
+                await loadRecentActivities();
+                
+                // Refresh stats
+                updateDashboardStats();
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                showToast('Error loading dashboard data', 'error');
+            } finally {
+                showLoadingSpinner(false);
+            }
+        }
+
+        // Load announcements
+        async function loadAnnouncements() {
+            try {
+                const snapshot = await db.collection('announcements')
+                    .orderBy('createdAt', 'desc')
+                    .limit(10)
+                    .get();
+
+                allAnnouncements = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+
+                displayAnnouncements();
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+
+        // Display announcements
+        function displayAnnouncements() {
+            const announcementsList = document.getElementById('announcementsList');
+            const announcementsWidget = document.getElementById('announcementsWidget');
+
+            if (allAnnouncements.length === 0) {
+                announcementsList.innerHTML = '<p class="no-data">No announcements available</p>';
+                announcementsWidget.innerHTML = '<p class="no-data">No announcements yet</p>';
+                return;
+            }
+
+            // Display in announcements section
+            announcementsList.innerHTML = allAnnouncements.map(announcement => `
+                <div class="announcement-card announcement-priority-${announcement.priority || 'normal'}">
+                    <h3>${announcement.title}</h3>
+                    <p>${announcement.content}</p>
+                    <div class="announcement-meta">
+                        <span>By ${announcement.authorName || 'Admin'}</span>
+                        <span>${new Date(announcement.createdAt?.toDate?.() || new Date()).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Display in dashboard widget (first 3)
+            announcementsWidget.innerHTML = allAnnouncements.slice(0, 3).map(announcement => `
+                <div class="announcement-card-small">
+                    <h4>${announcement.title}</h4>
+                    <p>${announcement.content.substring(0, 100)}...</p>
+                </div>
+            `).join('');
+        }
+
+        // Load participants data
+        async function loadParticipantsData() {
+            try {
+                const snapshot = await db.collection('users')
+                    .where('role', '==', 'Participant')
+                    .get();
+
+                allParticipants = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+
+                displayParticipants();
+            } catch (error) {
+                console.error('Error loading participants:', error);
+            }
+        }
+
+        // Display participants table
+        function displayParticipants() {
+            const tableBody = document.getElementById('participantsTableBody');
+
+            if (allParticipants.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="no-data">No participants found</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = allParticipants.map(participant => `
+                <tr>
+                    <td>${participant.name}</td>
+                    <td>${participant.email}</td>
+                    <td>${participant.institution}</td>
+                    <td><span class="status-badge status-${participant.status?.toLowerCase()}">${participant.status || 'Pending'}</span></td>
+                    <td>${new Date(participant.createdAt?.toDate?.() || new Date()).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn-action btn-edit" onclick="editParticipant('${participant.id}')">Edit</button>
+                        <button class="btn-action btn-delete" onclick="deleteParticipant('${participant.id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load submissions data
+        async function loadSubmissionsData() {
+            try {
+                let query = db.collection('submissions');
+                
+                // Volunteers only see submissions they need to review
+                if (currentUser.role === 'Volunteer' || currentUser.role === 'Review Team') {
+                    query = query.where('status', '==', 'Pending');
+                }
+                
+                const snapshot = await query.get();
+                allSubmissions = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+            }
+        }
+
+        // Load recent activities
+        async function loadRecentActivities() {
+            try {
+                const snapshot = await db.collection('logs')
+                    .orderBy('timestamp', 'desc')
+                    .limit(5)
+                    .get();
+
+                const activities = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+
+                const activityList = document.getElementById('recentActivityList');
+                if (activities.length === 0) {
+                    activityList.innerHTML = '<p class="no-data">No recent activities</p>';
+                    return;
+                }
+
+                activityList.innerHTML = activities.map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div class="activity-info">
+                            <p class="activity-description">${activity.description}</p>
+                            <p class="activity-time">${new Date(activity.timestamp?.toDate?.() || new Date()).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading activities:', error);
+            }
+        }
+
+        // Update dashboard stats
+        function updateDashboardStats() {
+            document.getElementById('totalRegistrations').textContent = allParticipants.length;
+            document.getElementById('pendingCount').textContent = allParticipants.filter(p => p.status === 'Pending').length;
+            document.getElementById('approvedCount').textContent = allParticipants.filter(p => p.status === 'Approved').length;
+            document.getElementById('submissionCount').textContent = allSubmissions.length;
+        }
+
+        // Show/Hide section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            const section = document.getElementById(`${sectionName}-section`);
+            if (section) {
+                section.classList.add('active');
+                document.getElementById('pageTitle').textContent = sectionName.charAt(0).toUpperCase() + sectionName.slice(1).replace('-', ' ');
+            }
+
+            // Mark nav item as active
+            event.target.closest('.nav-item').classList.add('active');
+
+            // Load data for specific sections
+            if (sectionName === 'participants') {
+                loadParticipantsData();
+            } else if (sectionName === 'announcements') {
+                loadAnnouncements();
+            } else if (sectionName === 'tasks') {
+                loadTasksData();
+            } else if (sectionName === 'submissions-review') {
+                loadSubmissionsForReview();
+            } else if (sectionName === 'jury-evaluation') {
+                loadJuryEvaluations();
+            } else if (sectionName === 'leaderboard') {
+                loadLeaderboard();
+            } else if (sectionName === 'users') {
+                loadUsersData();
+            } else if (sectionName === 'my-tasks') {
+                loadMyTasks();
+            } else if (sectionName === 'my-progress') {
+                loadMyProgress();
+            } else if (sectionName === 'my-participants') {
+                loadMyParticipants();
+            }
+        }
+
+        // Toggle forms
+        function toggleAddParticipantForm() {
+            const form = document.getElementById('addParticipantForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleNewTaskForm() {
+            const form = document.getElementById('newTaskForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleNewAnnouncementForm() {
+            const form = document.getElementById('newAnnouncementForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleNewUserForm() {
+            const form = document.getElementById('newUserForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Handle add participant
+        async function handleAddParticipant(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('partName').value;
+            const email = document.getElementById('partEmail').value;
+            const institution = document.getElementById('partInstitution').value;
+            const status = document.getElementById('partStatus').value;
+
+            try {
+                // Create temporary password
+                const tempPassword = Math.random().toString(36).slice(-8);
+
+                // Create auth user
+                const userCredential = await auth.createUserWithEmailAndPassword(email, tempPassword);
+                const userId = userCredential.user.uid;
+
+                // Add to Firestore
+                await db.collection('users').doc(userId).set({
+                    uid: userId,
+                    name: name,
+                    email: email,
+                    role: 'Participant',
+                    institution: institution,
+                    status: status,
+                    createdAt: new Date(),
+                    createdBy: currentUser.uid
+                });
+
+                // Log activity
+                await logActivity(currentUser.uid, 'Participant Created', `${name} added as participant`);
+
+                showToast('Participant added successfully!', 'success');
+                document.getElementById('addParticipantForm').reset();
+                toggleAddParticipantForm();
+                await loadParticipantsData();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Handle new task
+        async function handleNewTask(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const deadline = document.getElementById('taskDeadline').value;
+            const fileInput = document.getElementById('taskFile');
+
+            try {
+                let fileUrl = null;
+
+                // Upload file if provided
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const storageRef = storage.ref(`tasks/${Date.now()}_${file.name}`);
+                    const snapshot = await storageRef.put(file);
+                    fileUrl = await snapshot.ref.getDownloadURL();
+                }
+
+                // Add task to Firestore
+                await db.collection('tasks').add({
+                    title: title,
+                    description: description,
+                    deadline: new Date(deadline),
+                    fileUrl: fileUrl,
+                    createdBy: currentUser.uid,
+                    createdAt: new Date(),
+                    status: 'Active'
+                });
+
+                // Log activity
+                await logActivity(currentUser.uid, 'Task Created', `Task: ${title} created`);
+
+                showToast('Task created successfully!', 'success');
+                document.getElementById('newTaskForm').reset();
+                toggleNewTaskForm();
+                await loadTasksData();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Handle new announcement
+        async function handleNewAnnouncement(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('announcementTitle').value;
+            const content = document.getElementById('announcementContent').value;
+            const priority = document.getElementById('announcementPriority').value;
+
+            try {
+                await db.collection('announcements').add({
+                    title: title,
+                    content: content,
+                    priority: priority,
+                    authorId: currentUser.uid,
+                    authorName: currentUser.name,
+                    createdAt: new Date()
+                });
+
+                // Log activity
+                await logActivity(currentUser.uid, 'Announcement Posted', `Announcement: ${title}`);
+
+                showToast('Announcement posted successfully!', 'success');
+                document.getElementById('newAnnouncementForm').reset();
+                toggleNewAnnouncementForm();
+                await loadAnnouncements();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Placeholder functions for other features
+        async function loadTasksData() {
+            try {
+                const snapshot = await db.collection('tasks').orderBy('createdAt', 'desc').get();
+                allTasks = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                const tasksList = document.getElementById('tasksList');
+                if (allTasks.length === 0) {
+                    tasksList.innerHTML = '<p class="no-data">No tasks created yet</p>';
+                    return;
+                }
+
+                tasksList.innerHTML = allTasks.map(task => `
+                    <div class="task-card">
+                        <h3>${task.title}</h3>
+                        <p>${task.description}</p>
+                        <p class="deadline">Deadline: ${new Date(task.deadline?.toDate?.() || new Date()).toLocaleDateString()}</p>
+                        ${task.fileUrl ? `<a href="${task.fileUrl}" class="btn btn-small" target="_blank">Download</a>` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading tasks:', error);
+            }
+        }
+
+        async function loadSubmissionsForReview() {
+            try {
+                const snapshot = await db.collection('submissions').where('status', '==', 'Pending').get();
+                const submissions = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                const submissionsList = document.getElementById('submissionsReviewList');
+                if (submissions.length === 0) {
+                    submissionsList.innerHTML = '<p class="no-data">No submissions to review</p>';
+                    return;
+                }
+
+                submissionsList.innerHTML = submissions.map(submission => `
+                    <div class="submission-card">
+                        <h3>${submission.title}</h3>
+                        <p>Participant: ${submission.participantName}</p>
+                        <div class="submission-actions">
+                            <button class="btn btn-success" onclick="approveSubmission('${submission.id}')">✅ Approve</button>
+                            <button class="btn btn-warning" onclick="requestRevision('${submission.id}')">⚠️ Request Revision</button>
+                            <button class="btn btn-danger" onclick="rejectSubmission('${submission.id}')">❌ Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+            }
+        }
+
+        async function loadJuryEvaluations() {
+            try {
+                const snapshot = await db.collection('submissions').where('status', '==', 'Approved').get();
+                const submissions = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                const evaluationList = document.getElementById('juryEvaluationList');
+                if (submissions.length === 0) {
+                    evaluationList.innerHTML = '<p class="no-data">No projects available for evaluation</p>';
+                    return;
+                }
+
+                evaluationList.innerHTML = submissions.map(submission => `
+                    <div class="jury-card">
+                        <h3>${submission.title}</h3>
+                        <p>Participant: ${submission.participantName}</p>
+                        <div class="rating-container">
+                            <label>Score (1-10):</label>
+                            <input type="number" min="1" max="10" id="score-${submission.id}" placeholder="Enter score">
+                            <button class="btn btn-primary" onclick="submitEvaluation('${submission.id}')">Submit Score</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading jury evaluations:', error);
+            }
+        }
+
+        async function loadLeaderboard() {
+            try {
+                const snapshot = await db.collection('evaluations').orderBy('avgScore', 'desc').get();
+                const evaluations = snapshot.docs.map(doc => doc.data());
+
+                const leaderboardBody = document.getElementById('leaderboardBody');
+                if (evaluations.length === 0) {
+                    leaderboardBody.innerHTML = '<tr><td colspan="5" class="no-data">No evaluations yet</td></tr>';
+                    return;
+                }
+
+                leaderboardBody.innerHTML = evaluations.map((eval, index) => `
+                    <tr>
+                        <td><strong>#${index + 1}</strong></td>
+                        <td>${eval.participantName}</td>
+                        <td>${eval.projectTitle}</td>
+                        <td>${eval.avgScore?.toFixed(2) || 'N/A'}</td>
+                        <td>${eval.totalScore || 'N/A'}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+            }
+        }
+
+        async function loadUsersData() {
+            try {
+                const snapshot = await db.collection('users').get();
+                const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                const usersBody = document.getElementById('usersTableBody');
+                if (users.length === 0) {
+                    usersBody.innerHTML = '<tr><td colspan="6" class="no-data">No users found</td></tr>';
+                    return;
+                }
+
+                usersBody.innerHTML = users.map(user => `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.role}</td>
+                        <td><span class="status-badge status-${user.status?.toLowerCase()}">${user.status || 'Active'}</span></td>
+                        <td>${new Date(user.createdAt?.toDate?.() || new Date()).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn-action btn-delete" onclick="deleteUser('${user.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function loadMyTasks() {
+            // Implementation for participant tasks
+            console.log('Loading my tasks');
+        }
+
+        async function loadMyProgress() {
+            // Implementation for participant progress
+            console.log('Loading my progress');
+        }
+
+        async function loadMyParticipants() {
+            try {
+                const snapshot = await db.collection('users')
+                    .where('role', '==', 'Participant')
+                    .where('institution', '==', currentUser.institution)
+                    .get();
+
+                const participants = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+
+                const tableBody = document.getElementById('myParticipantsTableBody');
+                if (participants.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5" class="no-data">No participants found</td></tr>';
+                    return;
+                }
+
+                tableBody.innerHTML = participants.map(p => `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.email}</td>
+                        <td><span class="status-badge status-${p.status?.toLowerCase()}">${p.status}</span></td>
+                        <td>N/A</td>
+                        <td>${new Date(p.createdAt?.toDate?.() || new Date()).toLocaleDateString()}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading my participants:', error);
+            }
+        }
+
+        function filterSubmissions() {
+            // Implementation for filtering submissions
+            console.log('Filtering submissions');
+        }
+
+        function editParticipant(participantId) {
+            showToast('Edit feature coming soon', 'info');
+        }
+
+        async function deleteParticipant(participantId) {
+            if (confirm('Are you sure you want to delete this participant?')) {
+                try {
+                    await db.collection('users').doc(participantId).delete();
+                    showToast('Participant deleted successfully', 'success');
+                    await loadParticipantsData();
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    await db.collection('users').doc(userId).delete();
+                    showToast('User deleted successfully', 'success');
+                    await loadUsersData();
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+            }
+        }
+
+        async function handleCreateUser(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const role = document.getElementById('userRole').value;
+
+            try {
+                const tempPassword = Math.random().toString(36).slice(-8);
+                const userCredential = await auth.createUserWithEmailAndPassword(email, tempPassword);
+                const userId = userCredential.user.uid;
+
+                await db.collection('users').doc(userId).set({
+                    uid: userId,
+                    name: name,
+                    email: email,
+                    role: role,
+                    createdAt: new Date(),
+                    createdBy: currentUser.uid,
+                    status: 'Active'
+                });
+
+                await logActivity(currentUser.uid, 'User Created', `${name} created as ${role}`);
+
+                showToast('User created successfully!', 'success');
+                document.getElementById('newUserForm').reset();
+                toggleNewUserForm();
+                await loadUsersData();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function handleUploadParticipants(event) {
+            event.preventDefault();
+
+            const fileInput = document.getElementById('csvFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showToast('Please select a CSV file', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const csv = e.target.result;
+                    const lines = csv.split('\n');
+                    const preview = [];
+
+                    for (let i = 1; i < lines.length; i++) {
+                        if (lines[i].trim()) {
+                            const [name, email, institution] = lines[i].split(',').map(s => s.trim());
+                            preview.push({ name, email, institution });
+                        }
+                    }
+
+                    // Show preview
+                    const previewBody = document.getElementById('uploadPreviewBody');
+                    previewBody.innerHTML = preview.map(p => `
+                        <tr>
+                            <td>${p.name}</td>
+                            <td>${p.email}</td>
+                            <td>${p.institution}</td>
+                        </tr>
+                    `).join('');
+
+                    document.getElementById('uploadedParticipantsPreview').style.display = 'block';
+
+                    // Store for batch upload
+                    window.participantsToUpload = preview;
+                } catch (error) {
+                    showToast('Error parsing CSV file', 'error');
+                }
+            };
+
+            reader.readAsText(file);
+        }
+
+        async function approveSubmission(submissionId) {
+            try {
+                await db.collection('submissions').doc(submissionId).update({
+                    status: 'Approved',
+                    reviewedBy: currentUser.uid,
+                    reviewedAt: new Date()
+                });
+
+                await logActivity(currentUser.uid, 'Submission Approved', `Submission ${submissionId} approved`);
+                showToast('Submission approved!', 'success');
+                await loadSubmissionsForReview();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function rejectSubmission(submissionId) {
+            try {
+                await db.collection('submissions').doc(submissionId).update({
+                    status: 'Rejected',
+                    reviewedBy: currentUser.uid,
+                    reviewedAt: new Date()
+                });
+
+                await logActivity(currentUser.uid, 'Submission Rejected', `Submission ${submissionId} rejected`);
+                showToast('Submission rejected!', 'success');
+                await loadSubmissionsForReview();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function requestRevision(submissionId) {
+            try {
+                await db.collection('submissions').doc(submissionId).update({
+                    status: 'Needs Revision',
+                    reviewedBy: currentUser.uid,
+                    reviewedAt: new Date()
+                });
+
+                await logActivity(currentUser.uid, 'Revision Requested', `Submission ${submissionId} needs revision`);
+                showToast('Revision requested!', 'success');
+                await loadSubmissionsForReview();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function submitEvaluation(submissionId) {
+            const score = document.getElementById(`score-${submissionId}`).value;
+
+            if (!score || score < 1 || score > 10) {
+                showToast('Please enter a valid score between 1 and 10', 'error');
+                return;
+            }
+
+            try {
+                // Get submission details
+                const submissionDoc = await db.collection('submissions').doc(submissionId).get();
+                const submissionData = submissionDoc.data();
+
+                // Store evaluation
+                await db.collection('evaluations').add({
+                    submissionId: submissionId,
+                    participantName: submissionData.participantName,
+                    projectTitle: submissionData.title,
+                    juryId: currentUser.uid,
+                    juryName: currentUser.name,
+                    score: parseInt(score),
+                    createdAt: new Date()
+                });
+
+                await logActivity(currentUser.uid, 'Evaluation Submitted', `Score ${score}/10 for ${submissionData.title}`);
+                showToast('Evaluation submitted successfully!', 'success');
+                await loadJuryEvaluations();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        function exportParticipants() {
+            if (allParticipants.length === 0) {
+                showToast('No participants to export', 'error');
+                return;
+            }
+
+            let csv = 'Name,Email,Institution,Status,Joined\n';
+            allParticipants.forEach(p => {
+                csv += `${p.name},${p.email},${p.institution},${p.status},${new Date(p.createdAt?.toDate?.() || new Date()).toLocaleDateString()}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `participants_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('Participants exported successfully!', 'success');
+        }
+
+        function closeActionModal() {
+            document.getElementById('actionModal').style.display = 'none';
+        }
+
+        function showLoadingSpinner(show) {
+            document.getElementById('loadingSpinner').style.display = show ? 'flex' : 'none';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Setup inactivity logout (15 minutes)
+        function setupInactivityLogout() {
+            const INACTIVITY_TIMEOUT = 15 * 60 * 1000; // 15 minutes
+
+            function resetInactivityTimer() {
+                clearTimeout(inactivityTimer);
+                inactivityTimer = setTimeout(() => {
+                    handleLogout();
+                    showToast('Session expired due to inactivity', 'warning');
+                }, INACTIVITY_TIMEOUT);
+            }
+
+            // Reset timer on user activity
+            document.addEventListener('mousemove', resetInactivityTimer);
+            document.addEventListener('keypress', resetInactivityTimer);
+            document.addEventListener('click', resetInactivityTimer);
+
+            // Initial timer
+            resetInactivityTimer();
+        }
+
+        // Handle logout
+        async function handleLogout() {
+            try {
+                // Log the logout activity
+                await logActivity(currentUser.uid, 'Logout', `${currentUser.name} logged out`);
+
+                // Sign out from Firebase
+                await auth.signOut();
+
+                // Clear session
+                sessionStorage.removeItem('currentUser');
+                localStorage.removeItem('rememberEmail');
+
+                showToast('You have been logged out', 'success');
+                
+                // Redirect to login
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } catch (error) {
+                console.error('Error logging out:', error);
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

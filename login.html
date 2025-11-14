@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AIpreneurs Global Challenge 2025</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>🚀 AIpreneurs</h1>
+                <h2>Global Challenge 2025</h2>
+                <p>Management Panel - Login</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address:</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">Login</button>
+            </form>
+
+            <!-- Additional Links -->
+            <div class="login-links">
+                <a href="#" onclick="toggleForgotPassword(event)">Forgot Password?</a>
+                <span class="divider">|</span>
+                <a href="index.html">Back to Home</a>
+            </div>
+
+            <!-- Sign Up Link -->
+            <div class="signup-prompt">
+                <p>Don't have an account? <a href="index.html" onclick="toggleSignup()">Sign Up</a></p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="demo-section">
+                <p class="demo-title">Demo Credentials (for testing)</p>
+                <div class="demo-credentials">
+                    <div class="demo-card">
+                        <strong>Super Admin:</strong>
+                        <p>admin@test.com / password123</p>
+                    </div>
+                    <div class="demo-card">
+                        <strong>Participant:</strong>
+                        <p>participant@test.com / password123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal" style="display: none;">
+        <div class="modal-content modal-medium">
+            <span class="close" onclick="toggleForgotPassword()">&times;</span>
+            <h2>Reset Password</h2>
+            <form id="forgotPasswordForm" onsubmit="handlePasswordReset(event)">
+                <div class="form-group">
+                    <label for="resetEmail">Enter your email address:</label>
+                    <input type="email" id="resetEmail" required>
+                </div>
+                <p class="info-text">We'll send you an email with instructions to reset your password.</p>
+                <button type="submit" class="btn btn-primary btn-block">Send Reset Email</button>
+                <button type="button" class="btn btn-secondary btn-block" onclick="toggleForgotPassword()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Authenticating...</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Demo Mode (for testing without Firebase) -->
+    <script src="demo-mode.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+
+    <script>
+        // Toggle forgot password modal
+        function toggleForgotPassword(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('forgotPasswordModal');
+            modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Handle login form submission
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            const spinner = document.getElementById('loadingSpinner');
+            spinner.style.display = 'flex';
+
+            try {
+                // Sign in with Firebase/Demo Auth
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const userId = userCredential.user.uid;
+
+                // Get user data from Firestore/Demo Database
+                const userDoc = await db.collection('users').doc(userId).get();
+                
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    
+                    // Store user data in localStorage (if remember me is checked)
+                    if (rememberMe) {
+                        localStorage.setItem('rememberEmail', email);
+                    } else {
+                        localStorage.removeItem('rememberEmail');
+                    }
+
+                    // Store current user in session
+                    sessionStorage.setItem('currentUser', JSON.stringify(userData));
+
+                    showToast('Login successful! Redirecting...', 'success');
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    throw new Error('User profile not found. Please contact administrator.');
+                }
+            } catch (error) {
+                spinner.style.display = 'none';
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Handle password reset
+        async function handlePasswordReset(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('resetEmail').value;
+            const spinner = document.getElementById('loadingSpinner');
+            spinner.style.display = 'flex';
+
+            try {
+                await auth.sendPasswordResetEmail(email);
+                spinner.style.display = 'none';
+                showToast('Password reset email sent! Check your inbox.', 'success');
+                toggleForgotPassword();
+                document.getElementById('forgotPasswordForm').reset();
+            } catch (error) {
+                spinner.style.display = 'none';
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Pre-fill email if "Remember me" was checked previously
+        window.addEventListener('DOMContentLoaded', () => {
+            const rememberEmail = localStorage.getItem('rememberEmail');
+            if (rememberEmail) {
+                document.getElementById('loginEmail').value = rememberEmail;
+                document.getElementById('rememberMe').checked = true;
+            }
+
+            // Check if user is already logged in
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    window.location.href = 'dashboard.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
